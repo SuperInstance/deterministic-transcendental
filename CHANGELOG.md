@@ -9,6 +9,11 @@ Evidence labels used throughout: [proved] definitional/exhaustive · [measured] 
 output · [design] chosen construction · [inferred] reasoned from facts · [unverified] not
 confirmed here · [speculation] conjecture.
 
+## [0.1.1] - 2026-12-30
+
+### Changed
+- Metadata only: add `repository` (GitHub) and `homepage` (crates.io) links; no code changes.
+
 ## [0.1.0] - 2026-12-29
 
 Initial release. **Interval-bounded / pinned-rounding, NOT exact transcendentals.**
