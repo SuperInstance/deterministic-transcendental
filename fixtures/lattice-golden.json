@@ -1,0 +1,23 @@
+{
+  "lattice": {
+    "total_points": 65536,
+    "components": [
+      { "name": "sweep", "n": 32768, "range": "[-2*pi, 2*pi] uniform" },
+      { "name": "lcg", "n": 32768, "range": "[-2*pi, 2*pi]", "lcg": "s = s*6364136223846793005 + 1442695040888963407 (64-bit, seed 0x9E3779B97F4A7C15), u = (s>>11)/2^53" }
+    ]
+  },
+  "small_x_lattice": {
+    "n": 4098,
+    "desc": "log-spaced [2^-30, 2^-10] + negatives + subnormals, exercises the round-to-nearest f64->Q64 path"
+  },
+  "golden_digests_fnv1a64": {
+    "sin_q64": "0x5f64602fd30d0adf",
+    "cos_q64": "0x6b899b2cb96e2572",
+    "sin_f64": "0xa33c01c94df5b2af",
+    "cos_f64": "0x42bc31989aa5497c",
+    "exp_q64": "0xcd44ef7486e2c657",
+    "ln_q64": "0x034151c1e3fe3b30",
+    "small_x": "0xf7fd2f8b57f680ca"
+  },
+  "note": "FNV-1a 64 (offset 0xcbf29ce484222325, prime 0x100000001b3) over little-endian i128/f64 output bits. Q64 digests are pure i128 arithmetic -> architecture-independent by construction; f64 digests depend only on IEEE-754 round-to-nearest conversions. Runtime cross-arch reproduction is [unverified] until run on aarch64."
+}

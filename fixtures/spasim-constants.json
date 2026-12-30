@@ -1,0 +1,23 @@
+{
+  "source": ".research-cache/spasim-rust/work/src/sim.rs (read-only; constants copied, NOT imported)",
+  "note": "These constants/formulas are transcribed verbatim from the spasim port for use as fixtures; the crate does not modify or depend on spasim.",
+  "constants": [
+    { "name": "REVOLT_THRESHOLD", "expr": "FRAC_PI_2 / 3.0", "line": "sim.rs:1289 (wr/3 with wr = pi/2)", "pinned_f64_bits": "0x3FE0C152382D7365" },
+    { "name": "REVOLT_TICKS", "expr": "60.0 / FRAC_PI_2", "line": "sim.rs:1289", "note": "uses pinned_frac_pi_2()" },
+    { "name": "POPULATION_INIT", "expr": "1.0e7", "line": "sim.rs:399" },
+    { "name": "turn rate wr", "expr": "(pi/2) / (r + 1)  [radians]", "line": "sim.rs:1117-1119", "note": "listing form is 90/(r+1) degrees; radian form uses FRAC_PI_2" },
+    { "name": "speed r", "expr": "10^(warp/ty) = 10f64.powf(warp / speed_divisor())", "line": "sim.rs:1079" },
+    { "name": "phasor hit", "expr": "power / ((dist.abs()+1).ln() + diameter.powf(1.7))", "line": "sim.rs:1196" },
+    { "name": "torpedo hit", "expr": "power * (-d2/(power+1)).exp()", "line": "sim.rs:788" },
+    { "name": "standard of living", "expr": "1.0 - (-(pae/ppop)^2).exp()", "line": "sim.rs:1282" }
+  ],
+  "crate_mapping": {
+    "pinned_frac_pi_2": "deterministic_transcendental::pinned_frac_pi_2() (bits 0x3FF921FB54442D18)",
+    "wr(r)": "deterministic_transcendental::wr_pinned(r)",
+    "sin/cos (heading.forward)": "sin_pinned/cos_pinned",
+    "exp (torpedo/sol)": "exp_pinned",
+    "ln (phasor denominator)": "ln_pinned",
+    "x^1.7 (phasor diameter)": "pow_1p7_pinned",
+    "10^w (speed)": "pow10_pinned"
+  }
+}
