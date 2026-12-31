@@ -1,9 +1,11 @@
 //! # deterministic-transcendental
 //!
 //! **Interval-bounded / pinned-rounding, NOT exact.** Fixed-point (Q64.64) replacements
-//! for sin/cos/exp/log/pow that produce **bit-identical results on any architecture with
-//! IEEE-754 f64 and two's-complement i128** (x86_64, aarch64, …), plus an
-//! **exact-rational** Pythagorean-triple rotation module.
+//! for sin/cos/exp/log/pow that produce **bit-identical results on x86_64**
+//! (measured over a fixed input lattice). The pure-integer path is
+//! architecture-independent by construction and the f64 wrappers depend only on
+//! IEEE-754 round-to-nearest, but no cross-architecture runtime was run here.
+//! Plus an **exact-rational** Pythagorean-triple rotation module.
 //!
 //! No `unsafe`, zero external dependencies, `#![no_std]`, no libm, no alloc. The
 //! deterministic path is pure i128 integer arithmetic; the only floating-point operations

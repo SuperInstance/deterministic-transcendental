@@ -2,11 +2,13 @@
 
 **Interval-bounded / pinned-rounding, NOT exact — no theorem or simulation correctness
 claim.** 0-dependency, `#![no_std]`, `#![forbid(unsafe_code)]` fixed-point replacements
-for `sin`/`cos`/`exp`/`log`/`pow` that produce **bit-identical results on any
-architecture with IEEE-754 f64 and two's-complement i128** (x86_64, aarch64, …), plus an
+for `sin`/`cos`/`exp`/`log`/`pow` that produce **bit-identical results on x86_64**
+(measured over a fixed input lattice). The pure-integer path is architecture-independent
+by construction and the `f64` wrappers depend only on IEEE-754 round-to-nearest, but
+no cross-architecture runtime was run here — that check is still open. Plus an
 **exact-rational** Pythagorean-triple rotation module.
 
-This is a Round-2 R&D crate (v0.1.0). It exists so that deterministic simulations
+This is a Round-2 R&D crate (v0.1.2). It exists so that deterministic simulations
 (spasim's motion/turn/phasor formulas, gridclaw's cells) can stop depending on libm's
 `sin`/`cos`/`exp`/`log`, which gridclaw measured to diverge at step 1 (`__sinf/__cosf`
 1.7× residual) and which FMA contraction drifts at f64 step 2.

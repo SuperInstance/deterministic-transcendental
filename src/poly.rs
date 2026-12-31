@@ -15,9 +15,11 @@
 //!
 //! No floating-point transcendental (sin/cos/exp/log/pow) is ever called, and no FMA
 //! is possible, so the output bits are a pure function of the input bits and the pinned
-//! constants below — identical on any architecture that implements two's-complement
-//! i128 and IEEE-754 f64 (x86_64, aarch64, …). This is a **determinism** guarantee, not
-//! an accuracy guarantee; see the error analysis in the interval module and RESULTS.md.
+//! constants below. That makes the pure-integer path architecture-independent by
+//! construction (two's-complement i128 plus IEEE-754 f64 round-to-nearest), but
+//! bit-identity was **measured on x86_64 only** — no other architecture was run
+//! (see RESULTS.md). This is a **determinism** guarantee, not an accuracy guarantee;
+//! see the error analysis in the interval module.
 //!
 //! # Rounding contract (pinned)
 //!
